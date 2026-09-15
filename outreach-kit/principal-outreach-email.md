@@ -19,9 +19,7 @@ Instead of asking staff to design slides, record video, or rebuild announcements
 
 Would it be okay if I made a free private sample for [School Name] so you could see what this might look like for your campus? Most sample requests can be turned around the same day.
 
-**[Request your free same-day school video sample](https://forms.edvivid.com/sample_request_form.html)**
-
-[See examples here](https://edvivid.com/#examples)
+**[Request your free same-day school video sample](https://edvivid.com/sample.html)**
 
 Best,
 
@@ -37,9 +35,7 @@ Just following up in case this is useful for [School Name]. EdVivid turns school
 
 You can request a free private sample here. Most sample requests can be turned around the same day.
 
-**[Request your free same-day school video sample](https://forms.edvivid.com/sample_request_form.html)**
-
-[See examples here](https://edvivid.com/#examples)
+**[Request your free same-day school video sample](https://edvivid.com/sample.html)**
 
 Best,
 

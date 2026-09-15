@@ -146,5 +146,13 @@ h1,h2 { letter-spacing:-.035em; line-height:1; }
 .service-icon { width:58px; height:58px; display:grid; place-items:center; border-radius:14px; background:rgba(255,255,255,.22); font:800 1.15rem Manrope,sans-serif; margin:auto 0 1rem; }
 .service-card h3,.monthly-card h3,.process-flow h3,.price-card h3 { letter-spacing:-.035em; line-height:1; }
 .monthly-card li:before { content:""; width:8px; height:8px; top:1.05rem; border-radius:50%; background:var(--yellow); }
+.sample-landing { min-height:calc(100vh - 116px); display:grid; grid-template-columns:.9fr 1.1fr; gap:5vw; align-items:center; padding:4rem 0 6rem; }
+.sample-landing h1 { margin:0; font-size:clamp(3.3rem,5.4vw,5.8rem); }
+.sample-landing .lede { max-width:39rem; }
+.sample-card { padding:10px; border-radius:20px; background:var(--ink); box-shadow:16px 16px 0 var(--yellow); }
+.sample-card img { display:block; width:100%; border-radius:12px; background:#fff; }
+.sample-points { display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; margin-top:.75rem; }
+.sample-points span { display:grid; place-items:center; min-height:58px; padding:.75rem .55rem; border:1px solid rgba(255,255,255,.18); border-radius:12px; color:#fff; background:rgba(255,255,255,.06); font-size:.72rem; font-weight:900; line-height:1.25; text-align:center; }
 @media (max-width:760px) { .proof-strip div { grid-template-columns:1fr; } }
 @media (max-width:760px) { .worth-grid { grid-template-columns:1fr; }.worth-section { padding:0 0 4.5rem; }.worth-grid article { min-height:0; }.worth-grid b { margin:1.8rem 0 .7rem; }.funding-note { grid-template-columns:1fr; } }
+@media (max-width:760px) { .sample-landing { grid-template-columns:1fr; gap:2.5rem; padding:2rem 0 4rem; } .sample-card { box-shadow:10px 10px 0 var(--yellow); } .sample-points { grid-template-columns:1fr; } }
