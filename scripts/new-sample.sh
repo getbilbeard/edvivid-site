@@ -15,6 +15,9 @@ video=""
 mascot=""
 slug=""
 force=0
+ink="#17264c"
+accent="#fa5a43"
+shadow=""
 
 usage() {
   cat <<'EOF'
@@ -23,6 +26,8 @@ Usage: scripts/new-sample.sh --school NAME --video FILE --mascot FILE [options]
 Options:
   --host NAME     Mascot's name. Default: "Your mascot"
   --slug ABC123   Exact 6-character suffix (a-z, 0-9). Default: random
+  --ink HEX       Dark color, #rrggbb. Default: #17264c
+  --accent HEX    Button and label color, #rrggbb. Default: #fa5a43
   --force         Replace an existing folder for this school and slug
 
 Creates s/<school>-<6-char>/ with:
@@ -47,6 +52,8 @@ while [[ $# -gt 0 ]]; do
     --video) video="${2:-}"; shift 2 ;;
     --mascot) mascot="${2:-}"; shift 2 ;;
     --slug) slug="${2:-}"; shift 2 ;;
+    --ink) ink="${2:-}"; shift 2 ;;
+    --accent) accent="${2:-}"; shift 2 ;;
     --force) force=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) die "Unknown argument: $1" ;;
@@ -83,6 +90,15 @@ if [[ -z "$slug" ]]; then
   slug="$(python3 -c 'import secrets,string; a=string.ascii_lowercase+string.digits; print("".join(secrets.choice(a) for _ in range(6)))')"
 fi
 [[ "$slug" =~ ^[a-z0-9]{6}$ ]] || die "Slug must be exactly 6 characters, a-z and 0-9"
+[[ "$ink" =~ ^#[0-9a-fA-F]{6}$ ]] || die "Ink color must look like #041e43"
+[[ "$accent" =~ ^#[0-9a-fA-F]{6}$ ]] || die "Accent color must look like #a42035"
+if [[ -z "$shadow" ]]; then
+  if [[ "${accent,,}" == "#fa5a43" ]]; then
+    shadow="#f5c735"
+  else
+    shadow="$accent"
+  fi
+fi
 
 folder="${school_slug}-${slug}"
 final="$DEST_ROOT/$folder"
@@ -144,9 +160,9 @@ if near_white_corners "$stage/mascot.jpg" "$mw" "$mh"; then
 fi
 
 "${IM_CONVERT[@]}" -size 300x300 xc:none \
-  -fill '#17264c' -draw 'circle 150,150 150,12' \
+  -fill "$ink" -draw 'circle 150,150 150,12' \
   -fill '#ffffff' -draw 'circle 150,150 150,28' \
-  -fill '#fa5a43' -draw 'polygon 128,96 128,204 214,150' \
+  -fill "$accent" -draw 'polygon 128,96 128,204 214,150' \
   "$stage/play.png"
 
 "${IM_CONVERT[@]}" -size 1200x630 'xc:#fffaf2' \
@@ -167,6 +183,9 @@ OUT_HTML="$stage/index.html" \
 PAGE_URL="${BASE_URL}/s/${folder}/" \
 THUMB_URL="${BASE_URL}/s/${folder}/thumb.jpg" \
 CONTACT_EMAIL="$CONTACT_EMAIL" \
+INK_COLOR="$ink" \
+ACCENT_COLOR="$accent" \
+SHADOW_COLOR="$shadow" \
 python3 - <<'PY'
 import html, os, re, subprocess, urllib.parse
 from pathlib import Path
@@ -221,6 +240,9 @@ mapping = {
     "__THUMB_URL__": html.escape(thumb_url, quote=True),
     "__DURATION_HTML__": duration_html,
     "__YEAR__": html.escape(year, quote=True),
+    "__INK__": html.escape(os.environ["INK_COLOR"], quote=True),
+    "__ACCENT__": html.escape(os.environ["ACCENT_COLOR"], quote=True),
+    "__SHADOW__": html.escape(os.environ["SHADOW_COLOR"], quote=True),
 }
 
 text = Path(os.environ["TEMPLATE_PATH"]).read_text()

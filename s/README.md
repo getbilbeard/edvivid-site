@@ -34,6 +34,8 @@ scripts/new-sample.sh \
 
 The script prints the page URL and the thumbnail URL. It builds the folder, remuxes the video with faststart when the file is already H.264 and AAC, and otherwise re-encodes so iPhone Safari can play it. `--host` is the mascot's name. Leave it off to say "Your mascot".
 
+Optional `--ink` and `--accent` take `#rrggbb` colors. Without them, the page uses EdVivid navy `#17264c` and coral `#fa5a43`. A custom accent also colors the play button and the bar under the video.
+
 ## Slug
 
 The suffix is 6 characters from `a-z` and `0-9`. The script generates one with Python's `secrets` module. To make one yourself:

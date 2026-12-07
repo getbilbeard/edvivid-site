@@ -28,10 +28,10 @@
     <link rel="preload" as="image" href="mascot.jpg" />
     <style>
       :root {
-        --ink: #17264c;
+        --ink: __INK__;
         --paper: #fffaf2;
-        --coral: #fa5a43;
-        --yellow: #f5c735;
+        --coral: __ACCENT__;
+        --yellow: __SHADOW__;
         --line: rgba(23, 38, 76, 0.13);
         --muted: #52617c;
       }
@@ -186,7 +186,7 @@
       .button.primary { background: var(--coral); color: #fff; }
       .button.download { background: var(--ink); color: #fff; }
       .button:hover { transform: translateY(-2px); }
-      .button.primary:hover { box-shadow: 0 12px 22px rgba(250, 90, 67, 0.28); }
+      .button.primary:hover { box-shadow: 0 12px 22px color-mix(in srgb, var(--coral) 32%, transparent); }
       .button.download:hover { box-shadow: 0 12px 22px rgba(23, 38, 76, 0.2); }
       .button:focus-visible, video:focus-visible, .brand:focus-visible {
         outline: 3px solid var(--coral);
