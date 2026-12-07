@@ -1,4 +1,6 @@
 User-agent: *
+# Private per-school sample pages. Keep the trailing slash so /sample.html stays allowed.
+Disallow: /s/
 Allow: /
 
 Sitemap: https://edvivid.com/sitemap.xml

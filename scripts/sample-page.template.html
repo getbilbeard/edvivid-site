@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffaf2" />
+    <title>Your __SCHOOL_NAME__ morning-news sample | EdVivid</title>
+    <meta name="description" content="A private __SCHOOL_NAME__ morning-news sample hosted by __HOST_NAME__. Play or download it on this page. No sign-in." />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta property="og:site_name" content="EdVivid" />
+    <meta property="og:title" content="Your __SCHOOL_NAME__ morning-news sample" />
+    <meta property="og:description" content="Play the __SCHOOL_NAME__ morning-news sample hosted by __HOST_NAME__." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__PAGE_URL__" />
+    <meta property="og:image" content="__THUMB_URL__" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Your __SCHOOL_NAME__ morning-news sample" />
+    <meta name="twitter:description" content="Play the __SCHOOL_NAME__ morning-news sample hosted by __HOST_NAME__." />
+    <meta name="twitter:image" content="__THUMB_URL__" />
+    <link rel="canonical" href="__PAGE_URL__" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/edvivid-circle-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="mascot.jpg" />
+    <style>
+      :root {
+        --ink: #17264c;
+        --paper: #fffaf2;
+        --coral: #fa5a43;
+        --yellow: #f5c735;
+        --line: rgba(23, 38, 76, 0.13);
+        --muted: #52617c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Manrope, "Segoe UI", sans-serif;
+      }
+      .page { min-height: 100vh; display: flex; flex-direction: column; }
+      .topbar, .watch, footer {
+        width: min(760px, calc(100% - 2rem));
+        margin-inline: auto;
+      }
+      .topbar {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+      .watch {
+        position: relative;
+        flex: 1;
+        padding: 0.25rem 0 2.5rem;
+      }
+      .watch:before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: min(520px, 100%);
+        height: 280px;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e9f7ff 15%, #fff2dc 80%);
+        opacity: 0.85;
+      }
+      .intro {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+        margin-bottom: 1.15rem;
+      }
+      .host {
+        width: 84px;
+        height: 84px;
+        object-fit: cover;
+        object-position: center 12%;
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        background: #fff;
+        box-shadow: 6px 6px 0 rgba(23, 38, 76, 0.06);
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0 0 0.45rem;
+        color: var(--coral);
+        font: 0.7rem "DM Mono", ui-monospace, monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .eyebrow span { width: 22px; height: 2px; background: currentColor; }
+      h1 {
+        margin: 0 0 0.65rem;
+        font-family: Fraunces, Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 6vw, 3.15rem);
+        letter-spacing: -0.035em;
+        line-height: 1.05;
+      }
+      .lede, .meta, .note { margin: 0; }
+      .lede {
+        max-width: 38rem;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+      .meta {
+        margin-top: 0.45rem;
+        color: var(--muted);
+        font: 0.72rem "DM Mono", ui-monospace, monospace;
+        letter-spacing: 0.04em;
+      }
+      .frame {
+        position: relative;
+        padding: 8px;
+        border-radius: 18px;
+        background: var(--ink);
+        box-shadow: 0 12px 0 var(--yellow);
+      }
+      .stamp {
+        position: absolute;
+        z-index: 1;
+        top: 16px;
+        left: 16px;
+        padding: 0.4rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(23, 38, 76, 0.86);
+        color: #fff;
+        pointer-events: none;
+        font: 0.58rem "DM Mono", ui-monospace, monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 12px;
+        background: #0b1732;
+        object-fit: contain;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1.15rem;
+      }
+      .button {
+        min-height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem 1.2rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.95rem;
+        line-height: 1.2;
+      }
+      .button.primary { background: var(--coral); color: #fff; }
+      .button.download { background: var(--ink); color: #fff; }
+      .button:hover { transform: translateY(-2px); }
+      .button.primary:hover { box-shadow: 0 12px 22px rgba(250, 90, 67, 0.28); }
+      .button.download:hover { box-shadow: 0 12px 22px rgba(23, 38, 76, 0.2); }
+      .button:focus-visible, video:focus-visible, .brand:focus-visible {
+        outline: 3px solid var(--coral);
+        outline-offset: 3px;
+      }
+      .note {
+        margin-top: 0.9rem;
+        color: #66728b;
+        font-size: 0.82rem;
+      }
+      footer {
+        width: min(760px, calc(100% - 2rem));
+        padding: 0.5rem 0 1.6rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        color: #64708a;
+        font: 0.67rem "DM Mono", ui-monospace, monospace;
+      }
+      @media (min-width: 720px) {
+        .topbar { min-height: 88px; }
+        .watch { padding-bottom: 3rem; }
+        .intro {
+          flex-direction: row;
+          align-items: center;
+          gap: 1.25rem;
+        }
+        .host {
+          width: 112px;
+          height: 140px;
+          border-radius: 22px;
+          flex: none;
+        }
+        .actions { flex-direction: row; }
+        .actions .button { flex: 1; }
+        .frame { box-shadow: 0 16px 0 var(--yellow); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .button:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="EdVivid home">
+          <img src="/edvivid-circle-logo.png" alt="" width="40" height="40" />
+          <span>EdVivid</span>
+        </a>
+      </header>
+      <main>
+        <section class="watch" aria-labelledby="watch-title">
+          <div class="intro">
+            <img class="host" src="mascot.jpg" width="864" height="1152" alt="__HOST_NAME__, host of the __SCHOOL_NAME__ morning-news sample" />
+            <div>
+              <p class="eyebrow"><span></span> Private sample</p>
+              <h1 id="watch-title">Your __SCHOOL_NAME__ morning-news sample</h1>
+              <p class="lede">__HOST_NAME__ hosts this short morning-news video for __SCHOOL_NAME__. It plays on this page. No sign-in.</p>
+              __DURATION_HTML__
+            </div>
+          </div>
+          <div class="frame">
+            <span class="stamp">Sample</span>
+            <video controls playsinline webkit-playsinline preload="metadata" poster="mascot.jpg" width="1280" height="720" aria-label="__SCHOOL_NAME__ morning-news sample">
+              <source src="sample.mp4" type="video/mp4" />
+              Your browser cannot play this video.
+              <a href="sample.mp4" download="__DOWNLOAD_NAME__">Download it</a>
+              instead.
+            </video>
+          </div>
+          <div class="actions">
+            <a class="button download" href="sample.mp4" download="__DOWNLOAD_NAME__">Download video</a>
+            <a class="button primary" href="__MAILTO__">Start weekly episodes</a>
+          </div>
+          <p class="note">This sample was made for __SCHOOL_NAME__.</p>
+        </section>
+      </main>
+      <footer>
+        <span>© __YEAR__ EdVivid</span>
+        <span>Make education vivid.</span>
+      </footer>
+    </div>
+  </body>
+</html>
